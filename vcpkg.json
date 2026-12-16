@@ -1,0 +1,23 @@
+{
+  "name": "onyx-engine",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "lua",
+    "sdl3",
+    {
+      "name": "sdl3-image",
+      "features": [
+        "jpeg",
+        "png"
+      ]
+    },
+    {
+      "name": "sdl3-mixer",
+      "features": [
+        "libvorbis",
+        "mpg123"
+      ]
+    },
+    "sdl3-ttf"
+  ]
+}

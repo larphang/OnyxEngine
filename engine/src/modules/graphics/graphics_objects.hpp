@@ -3,7 +3,7 @@
 #include <cstdint>
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_graphics_objects(lua_State* L);

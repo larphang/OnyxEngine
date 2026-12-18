@@ -1,3 +1,4 @@
 build
 packages.txt
 site/
+vcpkg_installed

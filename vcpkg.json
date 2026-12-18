@@ -2,6 +2,12 @@
   "name": "onyx-engine",
   "version-string": "0.1.0",
   "dependencies": [
+    {
+      "name": "bgfx",
+      "features": [
+        "tools"
+      ]
+    },
     "lua",
     "sdl3",
     {
@@ -11,13 +17,7 @@
         "png"
       ]
     },
-    {
-      "name": "sdl3-mixer",
-      "features": [
-        "libvorbis",
-        "mpg123"
-      ]
-    },
-    "sdl3-ttf"
+    "sdl3-ttf",
+    "luajit"
   ]
 }

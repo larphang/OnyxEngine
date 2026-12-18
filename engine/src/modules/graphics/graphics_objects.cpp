@@ -14,7 +14,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <SDL3_ttf/SDL_ttf.h>
 extern "C" {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 #include "graphics.hpp"

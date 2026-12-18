@@ -2,7 +2,7 @@
 
 extern "C"
 {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_animation(lua_State* L);

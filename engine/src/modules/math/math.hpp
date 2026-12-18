@@ -1,7 +1,7 @@
 #pragma once
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_math(lua_State* L);

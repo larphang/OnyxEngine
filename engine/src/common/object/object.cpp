@@ -2,7 +2,7 @@
 
 extern "C"
 {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 static int gNextId = 1;

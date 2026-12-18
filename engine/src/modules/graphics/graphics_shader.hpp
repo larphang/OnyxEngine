@@ -3,7 +3,7 @@
 #include <bgfx/bgfx.h>
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_graphics_shaders(lua_State* L);

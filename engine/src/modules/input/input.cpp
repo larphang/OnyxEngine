@@ -6,7 +6,7 @@
 #include <unordered_set>
 
 extern "C" {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 #include "modules/graphics/graphics.hpp"

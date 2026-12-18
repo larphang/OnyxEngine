@@ -15,7 +15,7 @@
 #include <SDL3_ttf/SDL_ttf.h>
 #include <bx/math.h>
 extern "C" {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 #include "engine.hpp"
@@ -115,7 +115,7 @@ public:
     uint32_t cacheReadSize(uint64_t) override { return 0; }
     bool cacheRead(uint64_t, void*, uint32_t) override { return false; }
     void cacheWrite(uint64_t, const void*, uint32_t) override {}
-    void screenShot(const char*, uint32_t, uint32_t, uint32_t, bgfx::TextureFormat::Enum,
+    void screenShot(const char*, uint32_t, uint32_t, uint32_t,
         const void*, uint32_t, bool) override {
     }
     void captureBegin(uint32_t, uint32_t, uint32_t, bgfx::TextureFormat::Enum, bool) override {}
@@ -186,7 +186,7 @@ bgfx::RendererType::Enum renderer_type(const std::string& preference) {
 std::string renderer_shader_suffix(bgfx::RendererType::Enum renderer) {
     switch (renderer) {
     case bgfx::RendererType::Direct3D11: return "dxbc";
-    case bgfx::RendererType::Direct3D12: return "dxil";
+    case bgfx::RendererType::Direct3D12: return "dxbc";
     case bgfx::RendererType::Metal: return "metal";
     case bgfx::RendererType::OpenGL: return "glsl";
     case bgfx::RendererType::Vulkan: return "spirv";
@@ -206,7 +206,7 @@ bool shader_compiler_settings(bgfx::RendererType::Enum renderer,
 
     switch (renderer) {
     case bgfx::RendererType::Direct3D11: profile = "s_5_0"; return true;
-    case bgfx::RendererType::Direct3D12: profile = "s_6_0"; return true;
+    case bgfx::RendererType::Direct3D12: profile = "s_5_0"; return true;
     case bgfx::RendererType::Metal: profile = "metal"; return true;
     case bgfx::RendererType::OpenGL: profile = "140"; return true;
     case bgfx::RendererType::Vulkan: profile = "spirv"; return true;
@@ -433,22 +433,30 @@ bool initialize_bgfx(SDL_Window* sdlWindow, const GraphicsConfig& config) {
             << "' (expected auto, direct3d12, direct3d11, vulkan, opengl, or metal)\n";
         return false;
     }
-    init.fallback = true;
     init.resolution.width = static_cast<uint32_t>(width);
     init.resolution.height = static_cast<uint32_t>(height);
     init.resolution.reset = config.vsync ? BGFX_RESET_VSYNC : BGFX_RESET_NONE;
     init.callback = &bgfxCallback;
     init.debug = false;
+    const bgfx::RendererType::Enum requestedRenderer = init.type;
     if (!bgfx::init(init)) {
-        std::cerr << "[onyx.graphics] bgfx initialization failed\n";
-        return false;
+        if (requestedRenderer == bgfx::RendererType::Count) {
+            std::cerr << "[onyx.graphics] bgfx initialization failed\n";
+            return false;
+        }
+        init.type = bgfx::RendererType::Count;
+        if (!bgfx::init(init)) {
+            std::cerr << "[onyx.graphics] bgfx initialization failed\n";
+            return false;
+        }
     }
 
     bgfxInitialized = true;
     const bgfx::RendererType::Enum activeRenderer = bgfx::getRendererType();
-    if (init.type != bgfx::RendererType::Count && activeRenderer != init.type) {
+    if (requestedRenderer != bgfx::RendererType::Count
+        && activeRenderer != requestedRenderer) {
         std::cerr << "[onyx.graphics] preferred renderer '"
-            << bgfx::getRendererName(init.type) << "' is unavailable; using "
+            << bgfx::getRendererName(requestedRenderer) << "' is unavailable; using "
             << bgfx::getRendererName(activeRenderer) << "\n";
     }
     const std::string shaderSuffix = renderer_shader_suffix(activeRenderer);

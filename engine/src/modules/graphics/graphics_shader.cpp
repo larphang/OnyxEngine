@@ -5,7 +5,7 @@
 #include <unordered_map>
 
 extern "C" {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 #include "graphics.hpp"

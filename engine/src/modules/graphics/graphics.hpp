@@ -7,7 +7,7 @@
 #include <SDL3/SDL.h>
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 enum class GraphicsScaleMode {

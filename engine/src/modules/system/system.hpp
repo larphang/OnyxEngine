@@ -4,7 +4,7 @@
 #include <vector>
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_system(lua_State* L);

@@ -6,7 +6,7 @@
 #include <string>
 
 extern "C" {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 namespace {

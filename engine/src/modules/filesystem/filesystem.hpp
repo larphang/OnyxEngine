@@ -5,7 +5,7 @@
 
 extern "C"
 {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_filesystem(lua_State* L);

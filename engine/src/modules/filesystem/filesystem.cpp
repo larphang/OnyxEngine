@@ -10,7 +10,7 @@
 #include <SDL3/SDL.h>
 extern "C"
 {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 namespace {

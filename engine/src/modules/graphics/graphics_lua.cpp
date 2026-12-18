@@ -5,7 +5,7 @@
 
 extern "C"
 {
-#include <lauxlib.h>
+#include "lua_compat.hpp"
 }
 
 #include "graphics_objects.hpp"

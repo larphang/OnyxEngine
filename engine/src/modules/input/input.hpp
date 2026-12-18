@@ -3,7 +3,7 @@
 #include <SDL3/SDL.h>
 
 extern "C" {
-#include <lua.h>
+#include "lua_compat.hpp"
 }
 
 void register_input(lua_State* L);

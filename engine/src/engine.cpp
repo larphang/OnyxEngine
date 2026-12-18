@@ -432,7 +432,7 @@ void Engine::run() {
             ++drawCount;
 
             if (graphicsInitialized) {
-                graphics_end_frame(L, dps, ups, lua_gc(L, LUA_GCCOUNT));
+                graphics_end_frame(L, dps, ups, lua_gc(L, LUA_GCCOUNT, 0));
                 const double refreshRate = graphics_get_refresh_rate();
                 nextDraw = refreshRate > 0.0
                     ? drawNow + std::chrono::duration_cast<clock::duration>(
